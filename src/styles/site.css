@@ -48,7 +48,14 @@ body.lab {
   border-bottom: 1px solid var(--kg-line);
 }
 .lab .kg-brand {
+  display: inline-flex;
+  align-items: center;
   font-size: 1.125rem;
+}
+.kg-brand img {
+  width: 36px;
+  height: 36px;
+  margin-inline-end: 8px;
 }
 .lab #theme .kg-i-sun {
   display: none;
@@ -212,7 +219,7 @@ body.lab {
 .works {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 44px 28px;
+  gap: 44px 0;
   margin-top: 32px;
 }
 .work {
@@ -272,6 +279,9 @@ body.lab {
   color: var(--kg-text-2);
 }
 @media (min-width: 640px) {
+  .works {
+    column-gap: 28px;
+  }
   .work {
     grid-column: span 6;
   }
@@ -478,6 +488,11 @@ body.lab {
   font-size: 1.125rem;
   color: var(--kg-text-2);
 }
+.open .hello {
+  width: clamp(110px, 12vw, 150px);
+  height: auto;
+  margin-bottom: 24px;
+}
 .open .kg-big + p {
   margin-top: 24px;
 }
@@ -529,5 +544,12 @@ body.lab {
 @media (max-width: 389px) {
   .kg-band .kg-big:lang(zh) {
     font-size: 1.75rem;
+  }
+}
+
+/* No room beside the mark; the community section links to GitHub too */
+@media (max-width: 389px) {
+  .topbar .kg-btn:not(.icon) {
+    display: none;
   }
 }

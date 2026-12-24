@@ -15,6 +15,7 @@ const { lang = 'en' } = Astro.props;
 const t = copy[lang];
 const home = lang === 'zh' ? '/zh-tw/' : '/';
 const pic = name => `/assets/home/${name}`;
+const brand = name => `/assets/brand/${name}`;
 const faces = { Coral: pic('coral-face.webp'), Jade: pic('jade-face.webp') };
 const tree =
   lang === 'zh'
@@ -32,7 +33,10 @@ const tree =
 
   <header class="topbar">
     <nav class="kg-site" aria-label="Kohaku Lab">
-      <a class="kg-brand" href={home}>Kohaku<span>Lab</span></a>
+      <a class="kg-brand" href={home}
+        ><img src={brand('kohaku-lab.svg')} alt="" width="36" height="36" />Kohaku<span>Lab</span
+        ></a
+      >
       <a class="kg-not-phone" href="#work">{t.nav.work}</a>
       <a class="kg-not-phone" href="#papers">{t.nav.papers}</a>
       <a class="kg-not-phone" href="#people">{t.nav.people}</a>
@@ -247,6 +251,14 @@ const tree =
     <section class="kg-band stone" id="community">
       <div class="open">
         <div>
+          <img
+            class="hello"
+            src={brand('hello.webp')}
+            alt=""
+            width="384"
+            height="480"
+            loading="lazy"
+          />
           <h2 class="kg-big">{t.community.title}</h2>
           {t.community.text.map(p => <p>{p}</p>)}
         </div>
@@ -287,7 +299,10 @@ const tree =
 
   <footer class="end">
     <div>
-      <span class="kg-brand">Kohaku<span>Lab</span></span>
+      <span class="kg-brand"
+        ><img src={brand('kohaku-lab.svg')} alt="" width="36" height="36" />Kohaku<span>Lab</span
+        ></span
+      >
       <span class="kg-grow"></span>
       {t.footer.map(p => <a href={p.href}>{p.label}</a>)}
     </div>
