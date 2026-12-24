@@ -3,6 +3,7 @@ import vue from '@astrojs/vue';
 import UnoCSS from '@unocss/astro';
 
 export default defineConfig({
+  site: 'https://kohaku-lab.org',
   integrations: [
     vue(),
     UnoCSS({

@@ -1,0 +1,533 @@
+/* The lab's own pages, on top of kohaku-gems.css (which is generated: never edit that one). */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+body.lab {
+  font-size: 1rem;
+  overflow-x: clip;
+}
+
+/* UnoCSS's reset is loaded on every page and takes these away */
+.lab h2 {
+  font-weight: 700;
+  text-wrap: balance;
+}
+.lab h3,
+.lab b {
+  font-weight: 600;
+}
+.lab :is(dd, dt) a {
+  color: var(--kg-ink-iolite);
+}
+.lab :is(dd, dt) a:hover {
+  text-decoration: underline;
+}
+
+.skip.kg-btn {
+  position: absolute;
+  top: -60px;
+  left: 16px;
+  z-index: 9;
+}
+.skip.kg-btn:focus {
+  top: 12px;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--kg-chrome);
+  border-bottom: 1px solid var(--kg-line);
+}
+.lab .kg-brand {
+  font-size: 1.125rem;
+}
+.lab #theme .kg-i-sun {
+  display: none;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .lab #theme .kg-i-moon {
+    display: none;
+  }
+  :root:not([data-theme='light']) .lab #theme .kg-i-sun {
+    display: inline-block;
+  }
+}
+[data-theme='dark'] .lab #theme .kg-i-moon {
+  display: none;
+}
+[data-theme='dark'] .lab #theme .kg-i-sun {
+  display: inline-block;
+}
+
+.stone {
+  --stone: var(--kg-panel);
+}
+.heading {
+  font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.2rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+:is(.heading, .kg-big, .kg-hero h1):lang(zh) {
+  letter-spacing: 0;
+  line-height: 1.3;
+  /* Chinese headlines break after punctuation, not inside a word */
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.sub {
+  margin: 40px 0 14px;
+  font-size: 1rem;
+  color: var(--kg-muted);
+}
+.sub.first {
+  margin-top: 0;
+}
+.split {
+  display: grid;
+  gap: 28px 56px;
+}
+@media (min-width: 900px) {
+  .split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr);
+  }
+}
+
+/* The conversation */
+.talk figcaption {
+  margin-top: 10px;
+}
+.room-head {
+  padding: 11px 18px;
+  background: var(--kg-chrome);
+  border-bottom: 1px solid var(--kg-line);
+  font-size: 0.875rem;
+  color: var(--kg-muted);
+}
+.lines {
+  display: grid;
+  gap: 14px;
+  padding: 20px 18px 24px;
+}
+.line {
+  display: flex;
+  gap: 10px;
+  max-width: 88%;
+}
+.line img {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--kg-bubble);
+}
+.lab .line b {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--kg-muted);
+}
+.kg-hero .talk .line p {
+  width: fit-content;
+  max-width: none;
+  margin-top: 0;
+  font-size: 1rem;
+  color: var(--kg-text);
+  padding: 7px 13px;
+  border-radius: 4px 14px 14px;
+  background: var(--kg-bubble);
+  line-height: 1.5;
+}
+.line.jade {
+  flex-direction: row-reverse;
+  justify-self: end;
+}
+.line.jade b {
+  text-align: end;
+}
+.kg-hero .talk .line.jade p {
+  margin-inline-start: auto;
+  border-radius: 14px 4px 14px 14px;
+  background: var(--kg-wash-iolite);
+}
+.line.same {
+  margin-top: -8px;
+}
+.lab .line.same b {
+  display: none;
+}
+.line.same img {
+  height: 0;
+  visibility: hidden;
+}
+.later {
+  justify-self: center;
+  font-size: 0.8125rem;
+  color: var(--kg-muted);
+}
+
+/* What kind of people */
+.how {
+  --stone: var(--kg-rail);
+  padding-bottom: 0;
+}
+.how > div {
+  display: grid;
+  gap: 28px 56px;
+}
+.how-text {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  max-width: 34em;
+  font-size: 1.125rem;
+  color: var(--kg-text-2);
+}
+.how img {
+  width: clamp(150px, 20vw, 230px);
+  height: auto;
+  justify-self: end;
+  align-self: end;
+}
+@media (min-width: 900px) {
+  .how > div {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  }
+  .how .kg-big {
+    grid-row: span 2;
+    padding-bottom: clamp(40px, 6vw, 88px);
+  }
+}
+
+/* Works */
+.works {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 44px 28px;
+  margin-top: 32px;
+}
+.work {
+  grid-column: span 12;
+  color: var(--kg-text);
+  text-decoration: none;
+}
+.work .pic {
+  height: clamp(210px, 56vw, 340px);
+  margin-bottom: 14px;
+  border: 1px solid var(--kg-line-strong);
+  border-radius: var(--kg-radius-card);
+  background: var(--kg-code);
+  overflow: hidden;
+}
+.work picture {
+  display: contents;
+}
+.work img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.work .corner img {
+  object-position: left top;
+}
+.work .paper {
+  background: #fff;
+}
+.work .whole {
+  background: var(--kg-canvas);
+}
+.work :is(.paper, .whole) img {
+  object-fit: contain;
+}
+.work h3 {
+  font-size: 1.25rem;
+  line-height: 1.35;
+}
+.work h3,
+.more b {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 10px;
+}
+.work:hover h3 {
+  color: var(--kg-ink-iolite);
+}
+.work:hover .pic {
+  border-color: var(--kg-mark-iolite);
+}
+.work p {
+  max-width: 36em;
+  margin-top: 4px;
+  color: var(--kg-text-2);
+}
+@media (min-width: 640px) {
+  .work {
+    grid-column: span 6;
+  }
+  .work.wide {
+    grid-column: span 12;
+  }
+  .work .pic {
+    height: 250px;
+  }
+  .work.wide .pic {
+    height: 360px;
+  }
+}
+@media (min-width: 1000px) {
+  .work.wide {
+    grid-column: span 7;
+  }
+  .work.narrow {
+    grid-column: span 5;
+  }
+  .work.third {
+    grid-column: span 4;
+  }
+  .work.narrow .pic {
+    height: 360px;
+  }
+}
+
+/* A picture with a light and a dark version, shown by the theme of the page */
+.lab .in-dark {
+  display: none;
+}
+[data-theme='dark'] .lab .in-light {
+  display: none;
+}
+[data-theme='dark'] .lab .in-dark {
+  display: block;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .lab .in-light {
+    display: none;
+  }
+  :root:not([data-theme]) .lab .in-dark {
+    display: block;
+  }
+}
+
+/* The same model twice */
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  height: 100%;
+}
+.pair > div {
+  position: relative;
+  min-height: 0;
+}
+.pair span {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  padding: 2px 10px;
+  border-radius: var(--kg-radius-code);
+  background: var(--kg-float);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+/* One sentence found, and what comes back with it */
+.tree {
+  display: grid;
+  align-content: center;
+  gap: 14px;
+  height: 100%;
+  padding: 16px clamp(18px, 3vw, 36px);
+}
+.tree > div {
+  display: flex;
+  gap: 8px;
+  padding-inline-start: calc(var(--in) * clamp(14px, 2vw, 26px));
+}
+.tree span,
+.tree i {
+  min-height: 40px;
+  border: 1px solid var(--kg-line-strong);
+  border-radius: var(--kg-radius-control);
+  background: var(--kg-card);
+}
+.tree span {
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  font-size: 0.9375rem;
+}
+.tree i {
+  flex: 1 1 0;
+  opacity: 0.6;
+}
+.tree .hit {
+  border-color: var(--kg-edge-iolite);
+  background: var(--kg-wash-iolite);
+  color: var(--kg-ink-iolite);
+}
+.tree > div:last-child .hit {
+  background: var(--kg-solid-iolite);
+  color: var(--kg-on-solid);
+}
+
+/* Lists of links */
+.more,
+.papers,
+.places {
+  border-top: 1px solid var(--kg-line-strong);
+}
+.more {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  column-gap: 56px;
+  margin-bottom: 28px;
+}
+.more a,
+.papers a {
+  display: grid;
+  gap: 0 20px;
+  height: 100%;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--kg-line);
+  color: var(--kg-text-2);
+  text-decoration: none;
+}
+.papers a {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+}
+:is(.more, .papers) b {
+  color: var(--kg-text);
+}
+:is(.more, .papers) a:hover b {
+  color: var(--kg-ink-iolite);
+}
+.papers b {
+  display: block;
+}
+.venue {
+  color: var(--kg-muted);
+  font-variant-numeric: tabular-nums;
+}
+@media (min-width: 640px) {
+  .more a {
+    grid-template-columns: 12.5rem minmax(0, 1fr);
+    align-content: start;
+    align-items: baseline;
+  }
+}
+
+/* People */
+.people {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
+  gap: 18px 24px;
+}
+.people li > * {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--kg-text);
+  text-decoration: none;
+}
+.people a:hover b {
+  color: var(--kg-ink-iolite);
+}
+.people img {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--kg-bubble);
+}
+.people small {
+  display: block;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--kg-muted);
+}
+.people.core img {
+  width: clamp(64px, 6.4vw, 88px);
+  height: auto;
+  aspect-ratio: 1;
+}
+.people.core b {
+  font-size: 1.125rem;
+}
+
+/* Community */
+.open {
+  display: grid;
+  gap: 40px 72px;
+}
+.open p {
+  max-width: 36em;
+  margin-top: 16px;
+  font-size: 1.125rem;
+  color: var(--kg-text-2);
+}
+.open .kg-big + p {
+  margin-top: 24px;
+}
+.places > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 20px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--kg-line-strong);
+}
+@media (min-width: 640px) {
+  .people.core {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 639px) {
+  .end .kg-grow {
+    flex-basis: 60%;
+  }
+}
+@media (min-width: 900px) {
+  .open {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  }
+}
+
+.end {
+  background: var(--kg-rail);
+}
+.end > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 28px var(--kg-gutter);
+}
+.end a {
+  color: var(--kg-text-2);
+  text-decoration: none;
+}
+.end a:hover {
+  color: var(--kg-text);
+}
+
+/* Room for eleven Chinese characters on the narrowest phones */
+@media (max-width: 389px) {
+  .kg-band .kg-big:lang(zh) {
+    font-size: 1.75rem;
+  }
+}

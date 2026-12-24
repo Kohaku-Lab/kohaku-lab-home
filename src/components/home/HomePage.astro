@@ -1,0 +1,308 @@
+---
+import Site from '../../layouts/Site.astro';
+import {
+  copy,
+  works,
+  more,
+  papers,
+  core,
+  members,
+  friends,
+  places,
+} from '../../config/home.config.js';
+
+const { lang = 'en' } = Astro.props;
+const t = copy[lang];
+const home = lang === 'zh' ? '/zh-tw/' : '/';
+const pic = name => `/assets/home/${name}`;
+const faces = { Coral: pic('coral-face.webp'), Jade: pic('jade-face.webp') };
+const tree =
+  lang === 'zh'
+    ? ['文件', '章節', '段落', '句子']
+    : ['Document', 'Section', 'Paragraph', 'Sentence'];
+---
+
+<Site
+  title={t.title}
+  description={t.description}
+  lang={t.htmlLang}
+  alternates={{ en: '/', 'zh-TW': '/zh-tw/' }}
+>
+  <a class="skip kg-btn main" href="#main">{t.skip}</a>
+
+  <header class="topbar">
+    <nav class="kg-site" aria-label="Kohaku Lab">
+      <a class="kg-brand" href={home}>Kohaku<span>Lab</span></a>
+      <a class="kg-not-phone" href="#work">{t.nav.work}</a>
+      <a class="kg-not-phone" href="#papers">{t.nav.papers}</a>
+      <a class="kg-not-phone" href="#people">{t.nav.people}</a>
+      <a class="kg-not-phone" href="#community">{t.nav.community}</a>
+      <span class="kg-grow"></span>
+      <a href={t.otherLang.href} lang={t.otherLang.lang} hreflang={t.otherLang.lang}>
+        {t.otherLang.label}
+      </a>
+      <button
+        id="theme"
+        class="kg-btn quiet icon"
+        type="button"
+        aria-label={t.theme}
+        title={t.theme}
+      >
+        <span class="kg-i kg-i-moon"></span><span class="kg-i kg-i-sun"></span>
+      </button>
+      <a class="kg-btn" href={places.github}>GitHub</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="kg-band">
+      <div class="kg-hero">
+        <div>
+          <h1>{t.h1}</h1>
+          {t.intro.map(p => <p>{p}</p>)}
+          <div class="kg-acts"><a class="kg-btn main" href="#work">{t.see}</a></div>
+        </div>
+        <figure class="talk">
+          <div class="kg-shot">
+            <div class="room-head">{t.chat.room}</div>
+            <ol class="lines">
+              {
+                t.chat.lines.map((line, i) =>
+                  line.later ? (
+                    <li class="later">{t.chat.later}</li>
+                  ) : (
+                    <li
+                      class:list={[
+                        'line',
+                        line.who.toLowerCase(),
+                        t.chat.lines[i - 1]?.who === line.who && 'same',
+                      ]}
+                    >
+                      <img src={faces[line.who]} alt="" width="40" height="40" />
+                      <div>
+                        <b>{line.who}</b>
+                        <p>{line.text}</p>
+                      </div>
+                    </li>
+                  )
+                )
+              }
+            </ol>
+          </div>
+          <figcaption class="kg-caption">{t.chat.note}</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="kg-band how">
+      <div>
+        <h2 class="kg-big">{t.how.big}</h2>
+        <div class="how-text">{t.how.text.map(p => <p>{p}</p>)}</div>
+        <img src={pic('iolite.webp')} alt="" width="480" height="480" />
+      </div>
+    </section>
+
+    <section class="kg-band" id="work">
+      <div>
+        <h2 class="heading">{t.work.title}</h2>
+        <div class="works">
+          {
+            works.map(w => (
+              <a class:list={['work', w.size]} href={w.href}>
+                <div class:list={['pic', w.fit]}>
+                  {w.tree ? (
+                    <div class="tree" role="img" aria-label={w.alt[lang]}>
+                      {tree.map((name, i) => (
+                        <div style={`--in:${i}`}>
+                          <span class:list={[i > 0 && 'hit']}>{name}</span>
+                          {i > 0 && <i />}
+                          {i > 1 && <i />}
+                        </div>
+                      ))}
+                    </div>
+                  ) : w.themed ? (
+                    <>
+                      <img
+                        class="in-light"
+                        src={pic(w.themed[lang].light)}
+                        alt={w.alt[lang]}
+                        loading="lazy"
+                      />
+                      <img
+                        class="in-dark"
+                        src={pic(w.themed[lang].dark)}
+                        alt={w.alt[lang]}
+                        loading="lazy"
+                      />
+                    </>
+                  ) : w.pair ? (
+                    <div class="pair" role="img" aria-label={w.alt[lang]}>
+                      {w.pair.map((name, i) => (
+                        <div>
+                          <img src={pic(name)} alt="" loading="lazy" />
+                          <span>{t.work.pair[i]}</span>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <picture>
+                      {w.still && (
+                        <source srcset={pic(w.still)} media="(prefers-reduced-motion: reduce)" />
+                      )}
+                      <img src={pic(w.img)} alt={w.alt[lang]} loading="lazy" />
+                    </picture>
+                  )}
+                </div>
+                <h3>
+                  {w.name}
+                  {w.venue && <span class="kg-badge">{w.venue}</span>}
+                </h3>
+                <p>{w[lang]}</p>
+              </a>
+            ))
+          }
+        </div>
+
+        <h3 class="sub">{t.work.more}</h3>
+        <ul class="more">
+          {
+            more.map(m => (
+              <li>
+                <a href={m.href}>
+                  <b>
+                    {m.name}
+                    {m.venue && <span class="kg-badge">{m.venue}</span>}
+                  </b>
+                  <span>{m[lang]}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <a class="kg-btn" href="/projects">{t.work.all}</a>
+      </div>
+    </section>
+
+    <section class="kg-band stone" id="papers">
+      <div class="split">
+        <h2 class="heading">{t.papers.title}</h2>
+        <ul class="papers">
+          {
+            papers.map(p => (
+              <li>
+                <a href={p.href} lang="en">
+                  <span>
+                    <b>{p.name}</b>
+                    {p.title}
+                  </span>
+                  <span class="venue">{p.venue}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section class="kg-band" id="people">
+      <div class="split">
+        <h2 class="heading">{t.people.title}</h2>
+        <div>
+          <h3 class="sub first">{t.people.core}</h3>
+          <ul class="people core">
+            {
+              core.map(p => (
+                <li>
+                  <a href={p.href}>
+                    <img src={p.avatar} alt="" width="88" height="88" loading="lazy" />
+                    <b>{p.name}</b>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+          <h3 class="sub">{t.people.members}</h3>
+          <ul class="people">
+            {
+              members.map(p => {
+                const Tag = p.href ? 'a' : 'div';
+                return (
+                  <li>
+                    <Tag href={p.href}>
+                      <img src={p.avatar} alt="" width="48" height="48" loading="lazy" />
+                      <span>
+                        <b>{p.name}</b>
+                        {p.role && <small>{p.role}</small>}
+                      </span>
+                    </Tag>
+                  </li>
+                );
+              })
+            }
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="kg-band stone" id="community">
+      <div class="open">
+        <div>
+          <h2 class="kg-big">{t.community.title}</h2>
+          {t.community.text.map(p => <p>{p}</p>)}
+        </div>
+        <div>
+          <h3 class="sub first">{t.community.join}</h3>
+          <dl class="places">
+            <div>
+              <dt>{t.community.qq}</dt><dd class="kg-mono">{places.qq}</dd>
+            </div>
+            <div>
+              <dt>Discord</dt>
+              <dd><a href={places.discord}>{places.discord.replace('https://', '')}</a></dd>
+            </div>
+            <div>
+              <dt>GitHub</dt><dd><a href={places.github}>Kohaku-Lab</a></dd>
+            </div>
+            <div>
+              <dt>Email</dt><dd><a href={`mailto:${places.email}`}>{places.email}</a></dd>
+            </div>
+          </dl>
+          <h3 class="sub">{t.community.friends}</h3>
+          <dl class="places">
+            {
+              friends.map(f => (
+                <div>
+                  <dt>
+                    <a href={f.href}>{f.name}</a>
+                  </dt>
+                  {f.person && <dd>{f.person}</dd>}
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="end">
+    <div>
+      <span class="kg-brand">Kohaku<span>Lab</span></span>
+      <span class="kg-grow"></span>
+      {t.footer.map(p => <a href={p.href}>{p.label}</a>)}
+    </div>
+  </footer>
+
+  <script>
+    const root = document.documentElement;
+    document.getElementById('theme')?.addEventListener('click', () => {
+      const dark = root.dataset.theme
+        ? root.dataset.theme === 'dark'
+        : matchMedia('(prefers-color-scheme: dark)').matches;
+      root.dataset.theme = dark ? 'light' : 'dark';
+      try {
+        localStorage.setItem('theme', root.dataset.theme);
+      } catch {}
+    });
+  </script>
+</Site>

@@ -1,0 +1,51 @@
+---
+/**
+ * Layout of the redesigned pages: Kohaku Gems, light and dark, two languages.
+ * The older pages still use Base.astro.
+ */
+import '../styles/kohaku-gems.css';
+import '../styles/site.css';
+
+const { title, description, lang = 'en', alternates = {}, image = '/og-image.jpg' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const absolute = path => new URL(path, Astro.site).href;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonical} />
+    {
+      Object.entries(alternates).map(([code, path]) => (
+        <link rel="alternate" hreflang={code} href={absolute(path)} />
+      ))
+    }
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Kohaku Lab" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={absolute(image)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      try {
+        const saved = localStorage.getItem('theme');
+        if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+      } catch {}
+    </script>
+  </head>
+  <body class="lab">
+    <slot />
+  </body>
+</html>
