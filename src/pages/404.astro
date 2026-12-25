@@ -1,0 +1,17 @@
+---
+/** One page for both languages: the server has a single answer for every missing address. */
+import Site from '../layouts/Site.astro';
+---
+
+<Site title="Page not found · Kohaku Lab" description="There is no page at this address.">
+  <main class="lost">
+    <img src="/assets/brand/mila-out-of-amber.webp" alt="" width="640" height="674" />
+    <h1 class="kg-big">There is nothing here</h1>
+    <p>You only woke her up. The page may have moved, or the address has a typo.</p>
+    <p lang="zh-TW">這裡沒有東西，只是把她吵醒了。頁面可能搬走了，或是網址打錯了。</p>
+    <div class="kg-row wrap">
+      <a class="kg-btn main" href="/">Home page</a>
+      <a class="kg-btn" href="/zh-tw/" lang="zh-TW" hreflang="zh-TW">中文首頁</a>
+    </div>
+  </main>
+</Site>

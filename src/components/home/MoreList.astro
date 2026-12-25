@@ -1,0 +1,20 @@
+---
+/** The smaller projects: a name, its paper if it has one, and one line. */
+const { items, lang } = Astro.props;
+---
+
+<ul class="more">
+  {
+    items.map(m => (
+      <li>
+        <a href={m.href}>
+          <b>
+            {m.name}
+            {m.venue && <span class="kg-badge">{m.venue}</span>}
+          </b>
+          <span>{m[lang]}</span>
+        </a>
+      </li>
+    ))
+  }
+</ul>

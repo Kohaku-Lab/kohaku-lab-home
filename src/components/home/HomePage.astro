@@ -1,5 +1,6 @@
 ---
 import Site from '../../layouts/Site.astro';
+import MoreList from './MoreList.astro';
 import {
   copy,
   works,
@@ -42,21 +43,52 @@ const tree =
       <a class="kg-not-phone" href="#people">{t.nav.people}</a>
       <a class="kg-not-phone" href="#community">{t.nav.community}</a>
       <span class="kg-grow"></span>
-      <a href={t.otherLang.href} lang={t.otherLang.lang} hreflang={t.otherLang.lang}>
+      <a
+        class="kg-not-phone"
+        href={t.otherLang.href}
+        lang={t.otherLang.lang}
+        hreflang={t.otherLang.lang}
+      >
         {t.otherLang.label}
       </a>
       <button
-        id="theme"
-        class="kg-btn quiet icon"
+        class="theme kg-btn quiet icon kg-not-phone"
         type="button"
         aria-label={t.theme}
         title={t.theme}
       >
         <span class="kg-i kg-i-moon"></span><span class="kg-i kg-i-sun"></span>
       </button>
-      <a class="kg-btn" href={places.github}>GitHub</a>
+      <a class="kg-btn kg-not-phone" href={places.github}>GitHub</a>
+      <button
+        id="open-menu"
+        class="kg-btn quiet icon flush-end kg-only-phone"
+        type="button"
+        aria-haspopup="dialog"
+        aria-label={t.menu}
+      >
+        <span class="kg-i kg-i-menu"></span>
+      </button>
     </nav>
   </header>
+
+  <dialog id="menu" class="kg-sheet" aria-label={t.menu}>
+    <div class="kg-list">
+      <a class="kg-item" href="#work"><i class="kg-i kg-i-gem"></i>{t.nav.work}</a>
+      <a class="kg-item" href="#papers"><i class="kg-i kg-i-document"></i>{t.nav.papers}</a>
+      <a class="kg-item" href="#people"><i class="kg-i kg-i-group"></i>{t.nav.people}</a>
+      <a class="kg-item" href="#community"><i class="kg-i kg-i-chat"></i>{t.nav.community}</a>
+      <a class="kg-item" href={t.otherLang.href} hreflang={t.otherLang.lang}>
+        <i class="kg-i kg-i-language"></i><span class="kg-grow">{t.language}</span>
+        <span class="fact" lang={t.otherLang.lang}>{t.otherLang.label}</span>
+      </a>
+      <button class="theme kg-item" type="button">
+        <span class="kg-i kg-i-moon"></span><span class="kg-i kg-i-sun"></span>
+        <span class="kg-grow">{t.look}</span>
+      </button>
+    </div>
+    <div class="in"><a class="kg-btn wide" href={places.github}>GitHub</a></div>
+  </dialog>
 
   <main id="main">
     <section class="kg-band">
@@ -80,6 +112,7 @@ const tree =
                         'line',
                         line.who.toLowerCase(),
                         t.chat.lines[i - 1]?.who === line.who && 'same',
+                        line.wide && 'kg-not-phone',
                       ]}
                     >
                       <img src={faces[line.who]} alt="" width="40" height="40" />
@@ -111,8 +144,8 @@ const tree =
         <h2 class="heading">{t.work.title}</h2>
         <div class="works">
           {
-            works.map(w => (
-              <a class:list={['work', w.size]} href={w.href}>
+            works.map((w, n) => (
+              <a class:list={['work', w.size, n < 2 ? 'lead' : 'row']} href={w.href}>
                 <div class:list={['pic', w.fit]}>
                   {w.tree ? (
                     <div class="tree" role="img" aria-label={w.alt[lang]}>
@@ -126,18 +159,22 @@ const tree =
                     </div>
                   ) : w.themed ? (
                     <>
-                      <img
-                        class="in-light"
-                        src={pic(w.themed[lang].light)}
-                        alt={w.alt[lang]}
-                        loading="lazy"
-                      />
-                      <img
-                        class="in-dark"
-                        src={pic(w.themed[lang].dark)}
-                        alt={w.alt[lang]}
-                        loading="lazy"
-                      />
+                      {['light', 'dark'].map(look => (
+                        <picture>
+                          {w.themed[lang].phone && (
+                            <source
+                              srcset={pic(w.themed[lang].phone[look])}
+                              media="(max-width: 767px)"
+                            />
+                          )}
+                          <img
+                            class={`in-${look}`}
+                            src={pic(w.themed[lang][look])}
+                            alt={w.alt[lang]}
+                            loading="lazy"
+                          />
+                        </picture>
+                      ))}
                     </>
                   ) : w.pair ? (
                     <div class="pair" role="img" aria-label={w.alt[lang]}>
@@ -167,22 +204,14 @@ const tree =
           }
         </div>
 
-        <h3 class="sub">{t.work.more}</h3>
-        <ul class="more">
-          {
-            more.map(m => (
-              <li>
-                <a href={m.href}>
-                  <b>
-                    {m.name}
-                    {m.venue && <span class="kg-badge">{m.venue}</span>}
-                  </b>
-                  <span>{m[lang]}</span>
-                </a>
-              </li>
-            ))
-          }
-        </ul>
+        <div class="kg-not-phone">
+          <h3 class="sub">{t.work.more}</h3>
+          <MoreList items={more} lang={lang} />
+        </div>
+        <details class="kg-fold kg-only-phone">
+          <summary>{t.work.fold(more.length)}</summary>
+          <MoreList items={more} lang={lang} />
+        </details>
         <a class="kg-btn" href="/projects">{t.work.all}</a>
       </div>
     </section>
@@ -197,7 +226,7 @@ const tree =
                 <a href={p.href} lang="en">
                   <span>
                     <b>{p.name}</b>
-                    {p.title}
+                    <span class="title">{p.title}</span>
                   </span>
                   <span class="venue">{p.venue}</span>
                 </a>
@@ -253,10 +282,10 @@ const tree =
         <div>
           <img
             class="hello"
-            src={brand('hello.webp')}
+            src={brand('mila.webp')}
             alt=""
-            width="384"
-            height="480"
+            width="560"
+            height="671"
             loading="lazy"
           />
           <h2 class="kg-big">{t.community.title}</h2>
@@ -266,7 +295,19 @@ const tree =
           <h3 class="sub first">{t.community.join}</h3>
           <dl class="places">
             <div>
-              <dt>{t.community.qq}</dt><dd class="kg-mono">{places.qq}</dd>
+              <dt>{t.community.qq}</dt>
+              <dd class="kg-mono">
+                {places.qq}
+                <button
+                  id="copy-qq"
+                  class="kg-btn icon small quiet flush-end"
+                  type="button"
+                  data-copy={places.qq}
+                  aria-label={t.copyLabel}
+                >
+                  <span class="kg-i kg-i-copy"></span>
+                </button>
+              </dd>
             </div>
             <div>
               <dt>Discord</dt>
@@ -310,7 +351,7 @@ const tree =
 
   <script>
     const root = document.documentElement;
-    document.getElementById('theme')?.addEventListener('click', () => {
+    const changeTheme = () => {
       const dark = root.dataset.theme
         ? root.dataset.theme === 'dark'
         : matchMedia('(prefers-color-scheme: dark)').matches;
@@ -318,6 +359,25 @@ const tree =
       try {
         localStorage.setItem('theme', root.dataset.theme);
       } catch {}
+    };
+    document
+      .querySelectorAll('button.theme')
+      .forEach(b => b.addEventListener('click', changeTheme));
+
+    // The menu of a phone comes from below; a link in it or a tap beside it closes it
+    const menu = document.querySelector<HTMLDialogElement>('#menu');
+    document.getElementById('open-menu')?.addEventListener('click', () => menu?.showModal());
+    menu?.addEventListener('click', e => {
+      if (e.target === menu || (e.target as Element).closest('a')) menu.close();
+    });
+    matchMedia('(min-width: 768px)').addEventListener('change', () => menu?.close());
+
+    const copy = document.querySelector<HTMLButtonElement>('#copy-qq');
+    copy?.addEventListener('click', async () => {
+      await navigator.clipboard.writeText(copy.dataset.copy ?? '');
+      const sign = copy.querySelector('.kg-i');
+      sign?.classList.replace('kg-i-copy', 'kg-i-checkmark');
+      setTimeout(() => sign?.classList.replace('kg-i-checkmark', 'kg-i-copy'), 1600);
     });
   </script>
 </Site>

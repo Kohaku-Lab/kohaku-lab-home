@@ -57,21 +57,21 @@ body.lab {
   height: 36px;
   margin-inline-end: 8px;
 }
-.lab #theme .kg-i-sun {
+.lab .theme .kg-i-sun {
   display: none;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) .lab #theme .kg-i-moon {
+  :root:not([data-theme='light']) .lab .theme .kg-i-moon {
     display: none;
   }
-  :root:not([data-theme='light']) .lab #theme .kg-i-sun {
+  :root:not([data-theme='light']) .lab .theme .kg-i-sun {
     display: inline-block;
   }
 }
-[data-theme='dark'] .lab #theme .kg-i-moon {
+[data-theme='dark'] .lab .theme .kg-i-moon {
   display: none;
 }
-[data-theme='dark'] .lab #theme .kg-i-sun {
+[data-theme='dark'] .lab .theme .kg-i-sun {
   display: inline-block;
 }
 
@@ -278,7 +278,7 @@ body.lab {
   margin-top: 4px;
   color: var(--kg-text-2);
 }
-@media (min-width: 640px) {
+@media (min-width: 768px) {
   .works {
     column-gap: 28px;
   }
@@ -430,7 +430,7 @@ body.lab {
   color: var(--kg-muted);
   font-variant-numeric: tabular-nums;
 }
-@media (min-width: 640px) {
+@media (min-width: 768px) {
   .more a {
     grid-template-columns: 12.5rem minmax(0, 1fr);
     align-content: start;
@@ -477,6 +477,30 @@ body.lab {
   font-size: 1.125rem;
 }
 
+/* The page that is not there */
+.lost {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 16px;
+  min-height: 100svh;
+  padding: 48px var(--kg-gutter);
+  text-align: center;
+}
+.lost img {
+  width: min(280px, 64vw);
+  height: auto;
+  margin-bottom: 8px;
+}
+.lost p {
+  max-width: 34em;
+  color: var(--kg-text-2);
+}
+.lost .kg-row {
+  justify-content: center;
+  margin-top: 8px;
+}
+
 /* Community */
 .open {
   display: grid;
@@ -489,7 +513,7 @@ body.lab {
   color: var(--kg-text-2);
 }
 .open .hello {
-  width: clamp(110px, 12vw, 150px);
+  width: clamp(180px, 18vw, 240px);
   height: auto;
   margin-bottom: 24px;
 }
@@ -504,14 +528,9 @@ body.lab {
   padding: 11px 0;
   border-bottom: 1px solid var(--kg-line-strong);
 }
-@media (min-width: 640px) {
+@media (min-width: 768px) {
   .people.core {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-@media (max-width: 639px) {
-  .end .kg-grow {
-    flex-basis: 60%;
   }
 }
 @media (min-width: 900px) {
@@ -547,9 +566,222 @@ body.lab {
   }
 }
 
-/* No room beside the mark; the community section links to GitHub too */
-@media (max-width: 389px) {
-  .topbar .kg-btn:not(.icon) {
+/* ── A phone gets another layout, not a narrower one ── */
+#menu .kg-list {
+  border-bottom: 1px solid var(--kg-line);
+}
+#menu .in {
+  padding-top: 12px;
+}
+.kg-fold {
+  margin: 24px 0;
+}
+#community dd:has(.kg-btn) {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+#community dd .kg-btn {
+  margin-block: -8px;
+}
+@media (max-width: 767px) {
+  html {
+    scroll-padding-top: 65px;
+  }
+
+  /* The opening says it once; the conversation is the short version */
+  .kg-hero > div > p + p {
     display: none;
+  }
+  .lab .line img {
+    width: 32px;
+    height: 32px;
+  }
+  .lab .line.same img {
+    height: 0;
+  }
+  .lines {
+    gap: 12px;
+    padding: 16px 12px;
+  }
+  .room-head {
+    padding-inline: 12px;
+  }
+  .how > div {
+    gap: 16px;
+  }
+  .how-text {
+    font-size: 1rem;
+  }
+  .how img {
+    width: 132px;
+  }
+
+  /* Two projects with their picture, the others one row each */
+  .works {
+    gap: 0;
+    margin-top: 20px;
+  }
+  .lab .work {
+    grid-column: 1 / -1;
+  }
+  .work.lead {
+    margin-bottom: 28px;
+  }
+  .lab .work.lead .pic {
+    height: auto;
+  }
+  .work.lead img {
+    height: auto;
+  }
+  .work.row {
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: 12px;
+    padding: 12px 0;
+    border-top: 1px solid var(--kg-line);
+  }
+  .lab .work.row .pic {
+    grid-row: span 2;
+    width: 76px;
+    height: 76px;
+    margin: 0;
+    border-radius: var(--kg-radius-control);
+  }
+  .lab .work.row .paper img {
+    object-fit: cover;
+    object-position: left;
+  }
+  .work.row h3 {
+    justify-content: space-between;
+    font-size: 1rem;
+  }
+  .work.row p {
+    margin-top: 2px;
+    font-size: var(--kg-fs-caption);
+    line-height: 1.5;
+    color: var(--kg-muted);
+  }
+  /* What is too small to read there is left out */
+  .work.row .pair {
+    grid-template-columns: 1fr;
+  }
+  .work.row .pair > :first-child,
+  .work.row .pair span {
+    display: none;
+  }
+  .work.row .tree {
+    gap: 4px;
+    padding: 8px;
+  }
+  .work.row .tree > div {
+    gap: 3px;
+    padding-inline-start: calc(var(--in) * 7px);
+  }
+  .work.row :is(.tree span, .tree i) {
+    min-height: 11px;
+    padding: 0;
+    border-radius: 3px;
+    font-size: 0;
+  }
+  .work.row .tree span {
+    width: 18px;
+  }
+
+  .more {
+    margin: 0;
+    border-top: 0;
+  }
+  .more a {
+    padding: 10px 0;
+  }
+  .more li:last-child a {
+    border-bottom: 0;
+  }
+  .more span:not(.kg-badge) {
+    font-size: var(--kg-fs-caption);
+    color: var(--kg-muted);
+  }
+
+  /* The name and where it was published on one line, its title below */
+  .papers a > span:first-child {
+    display: contents;
+  }
+  .papers a {
+    grid-template-columns: minmax(0, 1fr) auto;
+    font-size: var(--kg-fs-caption);
+    line-height: 1.5;
+    color: var(--kg-muted);
+  }
+  .papers b {
+    font-size: 1rem;
+  }
+  .papers .title {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .people.core {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .people.core a {
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+  }
+  .people.core b {
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
+  }
+  .people:not(.core) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 12px;
+  }
+  .people:not(.core) img {
+    width: 40px;
+    height: 40px;
+  }
+  .people:not(.core) span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .open p {
+    font-size: 1rem;
+  }
+  .open .hello {
+    width: 152px;
+    margin-bottom: 16px;
+  }
+  .places > div {
+    align-items: center;
+    position: relative;
+    min-height: 48px;
+    padding: 4px 0;
+  }
+  /* The whole row can be pressed */
+  .places a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .end > div {
+    gap: 4px 20px;
+    padding-block: 20px max(20px, env(safe-area-inset-bottom));
+  }
+  .end .kg-grow {
+    flex-basis: 100%;
+  }
+  .end a {
+    padding-block: 10px;
+  }
+}
+
+/* Room for eleven Chinese characters on the narrowest phones */
+@media (max-width: 389px) {
+  .kg-band .kg-big:lang(zh) {
+    font-size: 1.75rem;
   }
 }
