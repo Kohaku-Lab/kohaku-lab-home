@@ -52,6 +52,10 @@ body.lab {
   align-items: center;
   font-size: 1.125rem;
 }
+/* "Lab" is short and stands beside a heavy mark: the 300 of the design book is too thin for it */
+.lab .kg-brand > span {
+  font-weight: 600;
+}
 .kg-brand img {
   width: 36px;
   height: 36px;
